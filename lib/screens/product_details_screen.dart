@@ -14,10 +14,10 @@ class ProductDetailsScreen extends StatelessWidget {
 
     final provider = context.read<ShopProvider>();
 
-    double price = double.parse(product.price);
+    double price = double.parse(product.price.toString());
 
-    // bug 10
-    double finalPrice = price * 0.14;
+    // it must be final becuse it's final price 
+    final double finalPrice = price * 0.14;
 
     return Scaffold(
       appBar: AppBar(title: Text(product.title)),

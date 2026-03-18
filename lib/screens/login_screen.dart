@@ -17,24 +17,24 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    // bug 1
+    // i must put pass dispose to make the function work
     email.dispose();
+    pass.dispose();
     super.dispose();
   }
 
   void _login() {
-
-    // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
-
+    // the snack bar message must be in if else and be under the navigation
+   
     if (_formkey.currentState!.validate()) {
-
-      //  BUG 3 
-      Navigator.push(
+      //  it must be push replacement not push to login and not return
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
     }
   }
 
@@ -55,7 +55,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               children: [
-
                 const SizedBox(height: 30),
 
                 // Email
@@ -63,8 +62,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: email,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
-                    // BUG 4 
+                    // it has low secure for validation 
                     if (value == null || value.isEmpty) {
+                      return 'invalid email';
+                    }
+                    if (!value.contains("@gmail.com")) {
                       return 'invalid email';
                     }
                     return null;
@@ -82,9 +84,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: pass,
                   obscureText: obscure,
                   validator: (value) {
-                    // BUG 5 
+                    // it has low secure for validation 
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      return 'invalid Password';
+                    }
+                    if (value.length < 6) {
+                      return 'Password must be at least 6 ';
                     }
                     return null;
                   },

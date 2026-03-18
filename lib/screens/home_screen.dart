@@ -9,7 +9,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final provider = context.watch<ShopProvider>();
 
     return Scaffold(
@@ -19,35 +18,41 @@ class HomeScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Center(
-              // BUG 8
-              child: Text(provider.total.toString()),
+              // edit to string as fixed 2
+              child: Text(provider.total.toStringAsFixed(2)),
             ),
-          )
+          ),
         ],
       ),
-     body: provider.products.isEmpty
-    ? const Center(child: Text("No Products Available"))
-    : GridView.builder(
-        padding: const EdgeInsets.all(12),
-        gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          childAspectRatio: 3 / 4,
-        ),
-        itemCount: provider.products.length,
-        itemBuilder: (_, i) {
-          final p = provider.products[i];
-          return ProductCard(
-            title: p.title,
-            price: "${p.price} LE",
-            imageUrl: p.imageUrl,
-            // BUG 9
-            onTap: () {},
-          );
-        },
-      ),
+      body: provider.products.isEmpty
+          ? const Center(child: Text("No Products Available"))
+          : GridView.builder(
+              padding: const EdgeInsets.all(12),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 3 / 4,
+              ),
+              itemCount: provider.products.length,
+              itemBuilder: (_, i) {
+                final p = provider.products[i];
+                return ProductCard(
+                  title: p.title,
+                  price: "${p.price} LE",
+                  imageUrl: p.imageUrl,
+                  // it must be push replacement
+                  onTap: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ProductDetailsScreen(product: p),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
     );
   }
 }
